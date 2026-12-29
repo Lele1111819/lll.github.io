@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>刘乐乐 Lele Liu · 个人主页</title>
+<meta name="description" content="刘乐乐，湖北工业大学 26 数管拔尖班，大数据管理与应用专业本科生。关注数据分析、科技情报与产品设计。">
+<meta property="og:title" content="刘乐乐 Lele Liu · 个人主页">
+<meta property="og:description" content="湖北工业大学 · 大数据管理与应用（26 数管拔尖班）">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23214e7b'/><text x='32' y='45' font-size='38' font-family='Songti SC,serif' fill='%23faf7f2' text-anchor='middle'>刘</text></svg>">
+<style>
+  :root{
+    --paper:#faf7f2;
+    --paper-2:#f2ede4;
+    --ink:#1f2328;
+    --ink-soft:#4c5259;
+    --muted:#8b857a;
+    --accent:#214e7b;
+    --accent-soft:#3d709f;
+    --line:rgba(31,35,40,.13);
+    --serif:"Noto Serif SC","Songti SC","Source Han Serif SC","STSong",Georgia,"Times New Roman",serif;
+    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    --max:1040px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 620px at 78% -8%, #eef2f6 0%, rgba(238,242,246,0) 62%),
+      radial-gradient(900px 500px at 0% 100%, #f4eee2 0%, rgba(244,238,226,0) 60%),
+      var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16.5px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:rgba(33,78,123,.14)}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(33,78,123,.28);transition:border-color .2s,color .2s}
+  a:hover{color:var(--accent-soft);border-bottom-color:var(--accent-soft)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+
+  /* ===== 顶部进度条 + 导航 ===== */
+  #bar{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-soft));z-index:60}
+  header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:rgba(250,247,242,.82);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:var(--max);margin:0 auto;padding:0 28px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{font-family:var(--serif);font-size:16px;letter-spacing:.06em;color:var(--ink);border:0;white-space:nowrap}
+  .brand b{font-weight:600}
+  .brand span{color:var(--muted);font-size:12px;letter-spacing:.16em;margin-left:8px;text-transform:uppercase}
+  nav.links{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+  nav.links::-webkit-scrollbar{display:none}
+  nav.links a{font-size:13.5px;color:var(--ink-soft);border:0;white-space:nowrap;padding:4px 0;position:relative}
+  nav.links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--accent);transition:right .25s}
+  nav.links a:hover::after,nav.links a.on::after{right:0}
+  nav.links a.on{color:var(--accent)}
+
+  /* ===== 首屏 ===== */
+  .hero{padding:92px 0 76px}
+  .hero-grid{display:grid;grid-template-columns:1.55fr .8fr;gap:64px;align-items:start}
+  .kicker{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+  .kicker::before{content:"";width:34px;height:1px;background:var(--muted);opacity:.6}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,6.4vw,64px);line-height:1.15;letter-spacing:.02em;margin:0 0 10px}
+  h1 em{font-style:normal;display:block;font-size:clamp(15px,1.7vw,19px);letter-spacing:.26em;color:var(--muted);font-family:var(--sans);font-weight:400;margin-top:16px}
+  .affil{font-size:15px;color:var(--ink-soft);margin:0 0 24px}
+  .affil b{color:var(--accent);font-weight:600}
+  .tagline{font-size:16.5px;color:var(--ink-soft);max-width:33em;margin:0 0 30px}
+  .tagline strong{color:var(--ink);font-weight:600;background:linear-gradient(transparent 64%,rgba(33,78,123,.13) 0)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13.5px;color:var(--muted);margin-bottom:32px}
+  .meta span{display:inline-flex;align-items:center;gap:7px}
+  .meta span::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--muted);opacity:.7}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:11px 22px;border-radius:2px;border:1px solid var(--accent);color:#fff;background:var(--accent);transition:.22s;letter-spacing:.02em}
+  .btn:hover{background:#1a4067;border-color:#1a4067;color:#fff;transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.ghost:hover{background:rgba(33,78,123,.06);color:var(--accent)}
+
+  .portrait{position:relative}
+  .portrait .frame{position:relative;padding:10px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 44px -26px rgba(31,35,40,.45)}
+  .portrait img{display:block;width:100%;aspect-ratio:5/7;object-fit:cover;filter:saturate(.97) contrast(1.02)}
+  .portrait .cap{font-size:12px;color:var(--muted);letter-spacing:.08em;margin-top:12px;display:flex;justify-content:space-between}
+  .portrait::before{content:"";position:absolute;inset:22px -14px -14px 22px;border:1px solid rgba(33,78,123,.28);z-index:-1}
+
+  /* ===== 通用版块 ===== */
+  section{padding:74px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:38px}
+  .sec-head .num{font-size:12px;letter-spacing:.2em;color:var(--accent);opacity:.8;font-variant-numeric:tabular-nums}
+  .sec-head h2{font-family:var(--serif);font-size:clamp(24px,3.2vw,31px);font-weight:600;margin:0;letter-spacing:.03em}
+  .sec-head .en{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);padding-bottom:4px}
+  .sec-head::after{content:"";flex:1;height:1px;background:var(--line);min-width:20px;align-self:center}
+
+  /* ===== 关于 ===== */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .about p{margin:0 0 18px;color:var(--ink-soft)}
+  .facts{display:grid;gap:0;border-top:1px solid var(--line)}
+  .fact{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .fact dt{color:var(--muted);font-size:13px;letter-spacing:.08em}
+  .fact dd{margin:0;color:var(--ink-soft)}
+
+  /* ===== 时间线 ===== */
+  .tl{border-left:1px solid var(--line);padding-left:28px;margin-left:4px}
+  .tl-item{position:relative;padding-bottom:40px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{content:"";position:absolute;left:-33px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1px solid var(--accent)}
+  .tl-item.now::before{background:var(--accent);box-shadow:0 0 0 4px rgba(33,78,123,.1)}
+  .tl-when{font-size:12.5px;letter-spacing:.12em;color:var(--accent);margin-bottom:6px;font-variant-numeric:tabular-nums}
+  .tl-title{font-family:var(--serif);font-size:19px;font-weight:600;margin:0 0 4px}
+  .tl-sub{font-size:14px;color:var(--muted);margin:0 0 10px}
+  .tl-body{color:var(--ink-soft);font-size:15px;margin:0}
+
+  /* ===== 卡片 ===== */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .card{background:rgba(255,255,255,.72);border:1px solid var(--line);padding:26px 26px 24px;position:relative;transition:.25s}
+  .card:hover{background:#fff;border-color:rgba(33,78,123,.35);transform:translateY(-3px);box-shadow:0 16px 36px -28px rgba(31,35,40,.5)}
+  .card .idx{position:absolute;top:20px;right:22px;font-size:12px;color:var(--muted);letter-spacing:.1em}
+  .card h3{font-family:var(--serif);font-size:18.5px;font-weight:600;margin:0 0 8px;padding-right:34px}
+  .card p{margin:0;font-size:14.5px;color:var(--ink-soft)}
+  .role{display:inline-block;font-size:11px;letter-spacing:.1em;color:var(--accent);background:rgba(33,78,123,.08);padding:3px 9px;border-radius:999px;margin-bottom:12px}
+
+  /* ===== 校园 ===== */
+  .list{list-style:none;padding:0;margin:0;display:grid;gap:0}
+  .list li{padding:18px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:150px 1fr;gap:20px;font-size:15px}
+  .list li:first-child{border-top:1px solid var(--line)}
+  .list .k{color:var(--ink);font-weight:600;font-family:var(--serif);font-size:15.5px}
+  .list .v{color:var(--ink-soft)}
+
+  /* ===== 技能 ===== */
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+  .chips span{font-size:13px;color:var(--ink-soft);border:1px solid var(--line);background:rgba(255,255,255,.6);padding:6px 13px;border-radius:999px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:52px}
+  .sub-h{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .pairs{display:grid;gap:16px}
+  .pair b{display:block;font-family:var(--serif);font-size:15.5px;color:var(--ink);font-weight:600}
+  .pair span{font-size:14.5px;color:var(--ink-soft)}
+
+  /* ===== 联系 ===== */
+  #contact{border-bottom:0}
+  .contact{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:end}
+  .mail{font-family:var(--serif);font-size:clamp(20px,3.1vw,30px);border-bottom:1px solid rgba(33,78,123,.3);display:inline-block;line-height:1.5;word-break:break-all}
+  .contact p{color:var(--muted);font-size:14px;margin:14px 0 0}
+  footer{padding:34px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  /* ===== 入场动画（只做位移，内容始终可见） ===== */
+  .rv{transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+  .js .rv{transform:translateY(16px)}
+  .rv.in{transform:none}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .portrait{max-width:170px;order:-1;margin-bottom:8px}
+    .portrait .cap{display:none}
+    .portrait::before{display:none}
+    .about,.two,.contact{grid-template-columns:1fr;gap:34px}
+    .cards{grid-template-columns:1fr}
+    .list li{grid-template-columns:1fr;gap:4px}
+    .hero{padding:56px 0 52px}
+    section{padding:56px 0}
+    .nav-in{height:54px;gap:16px}
+    .brand span{display:none}
+    nav.links{gap:16px}
+  }
+  @media (max-width:520px){
+    .wrap,.nav-in{padding:0 20px}
+    body{font-size:16px}
+  }
+
+  /* ===== 打印 / 存 PDF ===== */
+  @media print{
+    body{background:#fff;font-size:11pt}
+    header.nav,#bar,.btns,.portrait::before{display:none!important}
+    section{padding:18px 0;break-inside:avoid}
+    .hero{padding:0 0 18px}
+    .rv{opacity:1!important;transform:none!important}
+    .card{box-shadow:none;background:#fff}
+    .hero-grid{grid-template-columns:1.6fr .7fr;gap:28px}
+    a{color:var(--ink);border:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .rv{opacity:1;transform:none;transition:none}
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<div id="bar"></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a href="#top" class="brand"><b>刘乐乐</b><span>Lele Liu</span></a>
+    <nav class="links">
+      <a href="#about">关于</a>
+      <a href="#education">教育</a>
+      <a href="#research">科研</a>
+      <a href="#projects">项目</a>
+      <a href="#campus">校园</a>
+      <a href="#skills">技能</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== 首屏 ===== -->
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">Personal Homepage · 个人主页</div>
+        <h1>刘乐乐<em>LELE&nbsp;&nbsp;LIU</em></h1>
+        <p class="affil">湖北工业大学 · <b>大数据管理与应用</b>（26 数管拔尖班）</p>
+        <p class="tagline">在数据的采集、治理与使用之间找答案：从课程里的<strong>数据库、数据结构与 Python</strong>，到真实项目中的用户画像与产品设计。</p>
+        <div class="meta">
+          <span>本科在读 · 大一</span>
+          <span>武汉</span>
+          <span><a href="mailto:1790150465@qq.com">1790150465@qq.com</a></span>
+        </div>
+        <div class="btns">
+          <a class="btn" href="mailto:1790150465@qq.com">写封邮件</a>
+          <a class="btn ghost" href="javascript:window.print()">打印 / 存为 PDF</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <div class="frame"><img src="assets/avatar.jpg" alt="刘乐乐的个人照片"></div>
+        <div class="cap"><span>湖北工业大学</span><span>2026 — 2030</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 01 关于 ===== -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="num">01</span><h2>关于我</h2><span class="en">About</span></div>
+      <div class="about">
+        <div class="rv">
+          <p>我是湖北工业大学 26 数管拔尖班的大一学生，就读于大数据管理与应用专业。比起把数据当成结论，我更关心它是怎么被记录、被清洗、被讲成故事的。</p>
+          <p>目前我在余辉导师的国家自然科学基金课题组中，参与 AI 赋能科技情报工作全流程的科研工作；也带着团队做过本地的产业数据分析与产品方案。课堂之外，我负责创新班的英语公众号，习惯在班级里把琐碎的统计与统筹做到零差错。</p>
+          <p>未来希望把「数据分析 + 产品表达」这条路走深——既能写代码处理数据，也能把结果讲清楚给不懂数据的人听。</p>
+        </div>
+        <dl class="facts rv">
+          <div class="fact"><dt>就读院校</dt><dd>湖北工业大学（经济与管理学院）</dd></div>
+          <div class="fact"><dt>专业班级</dt><dd>大数据管理与应用 · 26 数管拔尖班</dd></div>
+          <div class="fact"><dt>在读时间</dt><dd>2026.09 — 2030.06（本科在读）</dd></div>
+          <div class="fact"><dt>科研身份</dt><dd>国家自然科学基金项目 · 课题组成员</dd></div>
+          <div class="fact"><dt>常用工具</dt><dd>Python · Excel · PPT · 剪映 · Photoshop</dd></div>
+          <div class="fact"><dt>所在城市</dt><dd>湖北 · 武汉</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 02 教育背景 ===== -->
+  <section id="education">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="num">02</span><h2>教育背景</h2><span class="en">Education</span></div>
+      <div class="tl rv">
+        <div class="tl-item now">
+          <div class="tl-when">2026.09 — 2030.06</div>
+          <h3 class="tl-title">湖北工业大学 · 大数据管理与应用（本科）</h3>
+          <p class="tl-sub">26 数管拔尖班 · 全日制本科在读</p>
+          <p class="tl-body">核心课程覆盖数据采集、存储、处理与建模的完整链条，强调用代码与统计方法解决真实业务问题。</p>
+          <div class="chips" style="margin-top:16px">
+            <span>Python 程序设计</span><span>数据库原理</span><span>数据结构</span>
+            <span>概率与统计</span><span>线性代数</span><span>数据挖掘</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 科研经历 ===== -->
+  <section id="research">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="num">03</span><h2>科研经历</h2><span class="en">Research</span></div>
+      <div class="tl rv">
+        <div class="tl-item now">
+          <div class="tl-when">课题组成员</div>
+          <h3 class="tl-title">国家自然科学基金科研项目 · 余辉导师课题组</h3>
+          <p class="tl-sub">研究方向：AI 赋能科技情报工作全流程</p>
+          <p class="tl-body">参与课题组国家自然科学基金科研项目，围绕「AI 赋能科技情报工作全流程」这一主线，在导师与课题组的指导下参与资料整理、数据分析与研究工作，熟悉科研项目从问题界定到结果表达的完整流程。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 04 项目与实践 ===== -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="num">04</span><h2>项目与实践</h2><span class="en">Projects</span></div>
+      <div class="cards">
+        <article class="card rv">
+          <span class="idx">01</span>
+          <span class="role">项目负责人</span>
+          <h3>佛手山药产业分析项目</h3>
+          <p>创业课程项目。基于武穴市当地数据开展产业与市场分析，输出用户画像与产品方案，完成从数据到方案设计的完整链路。</p>
+        </article>
+        <article class="card rv">
+          <span class="idx">02</span>
+          <span class="role">项目负责人</span>
+          <h3>毕业生求职档案与简历项目</h3>
+          <p>创新课程项目。参与设计毕业生求职阶段的档案体系与简历方案，梳理信息结构，让「经历」更容易被招聘方读懂。</p>
+        </article>
+        <article class="card rv">
+          <span class="idx">03</span>
+          <span class="role">独立完成</span>
+          <h3>减脂辅助 App 产品设计</h3>
+          <p>基于阿里巴巴旗下 AI 工具独立完成产品设计，确定整体风格走向，并推动功能从概念到落地实现。</p>
+        </article>
+        <article class="card rv">
+          <span class="idx">04</span>
+          <span class="role">排版与运营</span>
+          <h3>创新班英语公众号</h3>
+          <p>负责公众号排版与日常运营，累计阅读量 400+；出镜拍摄介绍湖工工科环境的英文宣传视频并发布于该公众号。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 05 学生工作 ===== -->
+  <section id="campus">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="num">05</span><h2>学生工作与校园活动</h2><span class="en">Campus</span></div>
+      <ul class="list rv">
+        <li><span class="k">班级学习委员</span><span class="v">负责日常学习点到、学习反馈收集与定期上报，分享学习资源、组织教学活动，配合各科教师完成成绩统计——工作细致，零差错。</span></li>
+        <li><span class="k">班级事务统筹</span><span class="v">组织 30+ 人开展班级活动，独立完成 120+ 份作业及关联数据的收集与审核；负责班级贫困学生入库与助学金相关工作。</span></li>
+        <li><span class="k">心理情景剧大赛</span><span class="v">负责班级参赛作品的 PPT 设计与音效制作，把控舞台呈现的节奏与氛围。</span></li>
+        <li><span class="k">英文辩论</span><span class="v">定期参加辩论培训并参与模拟赛，在真实的观点交锋中提升英文表达与临场反应。</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 06 荣誉与技能 ===== -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="num">06</span><h2>荣誉与技能</h2><span class="en">Honors & Skills</span></div>
+      <div class="two">
+        <div class="rv">
+          <p class="sub-h">荣誉与特长</p>
+          <div class="pairs">
+            <div class="pair"><b>非英语专业创新班口语比赛 · 第一名</b><span>在创新班英文口语比赛中获第一名。</span></div>
+            <div class="pair"><b>学习笔记 · 一等奖</b><span>以结构化、可复用的笔记方式获评一等奖。</span></div>
+            <div class="pair"><b>NEPTS 高三组 · 广东省一等奖</b><span>全国中学生英语能力测评省级一等奖。</span></div>
+            <div class="pair"><b>乐器 · 校管弦乐团</b><span>接受学校管弦乐团训练，学习钢琴、单簧管与竖笛，曾公开独奏钢琴曲。</span></div>
+          </div>
+        </div>
+        <div class="rv">
+          <p class="sub-h">技能与工具</p>
+          <div class="pairs">
+            <div class="pair"><b>英语</b><span>可阅读英文文献与技术文档，适应全英文教学环境，日常交流流畅。</span></div>
+            <div class="pair"><b>办公与设计</b><span>Word、Excel、PPT、剪映、Photoshop。</span></div>
+            <div class="pair"><b>新媒体运营</b><span>熟悉通过秀米进行微信公众号排版与后台操作。</span></div>
+          </div>
+          <div class="chips" style="margin-top:20px">
+            <span>Python</span><span>Excel</span><span>PPT 设计</span><span>剪映</span><span>Photoshop</span><span>秀米排版</span><span>英文写作</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 07 联系 ===== -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="num">07</span><h2>联系我</h2><span class="en">Contact</span></div>
+      <div class="contact rv">
+        <div>
+          <a class="mail" href="mailto:1790150465@qq.com">1790150465@qq.com</a>
+          <p>欢迎交流数据分析、科技情报与产品设计相关的话题。</p>
+        </div>
+        <div style="font-size:14.5px;color:var(--ink-soft);line-height:2.2">
+          湖北工业大学 · 经济与管理学院<br>
+          大数据管理与应用（26 数管拔尖班）<br>
+          中国 · 湖北 · 武汉
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <footer>
+      <span>© <span id="yr">2026</span> 刘乐乐 · Lele Liu</span>
+      <span>Designed &amp; built with GitHub Pages</span>
+    </footer>
+  </div>
+</main>
+
+<script>
+  // 年份
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // 顶部阅读进度
+  var bar = document.getElementById('bar');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // 入场动画
+  var rvs = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    rvs.forEach(function(el, i){ el.style.transitionDelay = (Math.min(i,3)*60) + 'ms'; io.observe(el); });
+  } else {
+    rvs.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // 导航高亮
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.links a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if ('IntersectionObserver' in window){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){
+          links.forEach(function(l){ l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id); });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    secs.forEach(function(s){ if (s) spy.observe(s); });
+  }
+</script>
+</body>
+</html>
